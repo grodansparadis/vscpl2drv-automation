@@ -42,3 +42,6 @@ config.log
 config.status
 config.h.in~
 
+
+# Codacy tooling
+.codacy/
