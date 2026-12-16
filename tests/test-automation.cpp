@@ -344,21 +344,29 @@ hlo(long h, const std::string &cmd, const uint8_t *to = g_guid, std::vector<rece
   data.insert(data.end(), cmd.begin(), cmd.end());
   sendTo(h, VSCP_CLASS2_HLO, VSCP2_TYPE_HLO_COMMAND, data, g_client);
   auto end = std::chrono::steady_clock::now() + std::chrono::milliseconds(1500);
-  while (std::chrono::steady_clock::now() < end) {
+  // Other events read with the answer, also after it, go to pOther: a test
+  // that counts periodic events must not lose one that came in the same read
+  std::string answer;
+  bool bAnswer = false;
+  while (!bAnswer && (std::chrono::steady_clock::now() < end)) {
     std::vector<received> got = readFor(h, 100);
     for (const received &r : got) {
-      if ((VSCP_CLASS2_HLO == r.ev.vscp_class) && (VSCP2_TYPE_HLO_RESPONSE == r.ev.vscp_type)) {
+      if (!bAnswer && (VSCP_CLASS2_HLO == r.ev.vscp_class) && (VSCP2_TYPE_HLO_RESPONSE == r.ev.vscp_type)) {
+        bAnswer = true;
         if ((r.bytes.size() > 17) && (0 == memcmp(r.bytes.data(), g_client, 16)) && (0x20 == r.bytes[16])) {
-          return std::string(r.bytes.begin() + 17, r.bytes.end());
+          answer = std::string(r.bytes.begin() + 17, r.bytes.end());
         }
-        return "bad answer";
+        else {
+          answer = "bad answer";
+        }
+        continue;
       }
       if (pOther) {
         pOther->push_back(r);
       }
     }
   }
-  return "";
+  return answer;
 }
 
 static bool
