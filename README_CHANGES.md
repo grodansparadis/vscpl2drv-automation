@@ -7,6 +7,8 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+## v2026.12.5-alpha - 2026-12-16
+
 - The moon events have their own CLASS1.INFORMATION types: 89 Moonrise,
   90 Moonset, 91 New moon, 92 First quarter moon, 93 Full moon and 94 Last
   quarter moon (they were 78 Rising, 79 Falling and 80 Updated with the phase
