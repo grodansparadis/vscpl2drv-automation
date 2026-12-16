@@ -12,7 +12,7 @@ concurrency:
 jobs:
   macos:
     name: macOS (Apple silicon and Intel)
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
 
