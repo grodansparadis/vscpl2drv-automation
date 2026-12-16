@@ -1,0 +1,134 @@
+{
+  "debug" : false,
+  "latitude" : 61.7441833,
+  "longitude" : 15.1604167,
+  "index" : 0,
+  "zone" : 0,
+  "subzone" : 0,
+  "enable-astronomical-sunrise-twilight" : false,
+  "enable-nautical-sunrise-twilight" : false,
+  "enable-sunrise-twilight" : true,
+  "enable-sunrise" : true,
+  "enable-noon" : true,
+  "enable-sunset" : true,
+  "enable-sunset-twilight" : true,
+  "enable-nautical-sunset-twilight" : false,
+  "enable-astronomical-sunset-twilight" : false,
+  "enable-moonrise" : false,
+  "enable-moonset" : false,
+  "enable-new-moon" : false,
+  "enable-first-quarter" : false,
+  "enable-full-moon" : false,
+  "enable-last-quarter" : false,
+  "offsets" : {
+    "sunset" : 0,
+    "sunrise" : 0
+  },
+  "send-state-at-start" : true,
+  "hlo" : true,
+  "schedule" : [
+    {
+      "name" : "lights-on",
+      "enable" : false,
+      "time" : "sunset-15m",
+      "class" : 30,
+      "type" : 5,
+      "index" : 1,
+      "zone" : 0,
+      "subzone" : 0
+    },
+    {
+      "name" : "lights-off",
+      "enable" : false,
+      "time" : "23:30",
+      "days" : "all",
+      "class" : 30,
+      "type" : 6,
+      "index" : 1,
+      "zone" : 0,
+      "subzone" : 0
+    }
+  ],
+  "periodic" : [
+    {
+      "name" : "heartbeat",
+      "enable" : false,
+      "interval" : 60,
+      "align" : true,
+      "class" : 20,
+      "type" : 9,
+      "data" : [
+        "{index}",
+        "{zone}",
+        "{subzone}"
+      ]
+    }
+  ],
+  "sun-position" : {
+    "enable" : false,
+    "interval" : 300,
+    "vscp-class" : 10,
+    "elevation-index" : 0,
+    "azimuth-index" : 1,
+    "only-above-horizon" : false
+  },
+  "moon-position" : {
+    "enable" : false,
+    "interval" : 600,
+    "vscp-class" : 10,
+    "elevation-index" : 2,
+    "azimuth-index" : 3,
+    "only-above-horizon" : true
+  },
+  "time-broadcast" : {
+    "enable" : false,
+    "interval" : 60,
+    "events" : [
+      "datetime"
+    ]
+  },
+  "presence-simulation" : {
+    "enable" : false,
+    "from" : "sunset-15m",
+    "to" : "23:30",
+    "days" : "all",
+    "on-minutes" : [
+      20,
+      90
+    ],
+    "off-minutes" : [
+      10,
+      45
+    ],
+    "outputs" : [
+      {
+        "index" : 1,
+        "zone" : 0,
+        "subzone" : 0
+      },
+      {
+        "index" : 2,
+        "zone" : 0,
+        "subzone" : 0
+      }
+    ]
+  },
+  "variables" : [
+    {
+      "name" : "scene",
+      "value" : 1
+    }
+  ],
+  "max-queue-size" : 32000,
+  "logging" : {
+    "console-enable-log" : false,
+    "console-log-level" : "info",
+    "console-pattern" : "[vscpl2drv-automation %c] [%^%l%$] %v",
+    "file-enable-log" : true,
+    "file-log-level" : "info",
+    "file-pattern" : "[vscpl2drv-automation %c] [%^%l%$] %v",
+    "file-path" : "/var/log/vscp/vscpl2drv-automation.log",
+    "file-max-size" : 5242880,
+    "file-max-files" : 7
+  }
+}

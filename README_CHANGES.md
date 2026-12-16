@@ -7,6 +7,29 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+- The driver is rewritten and builds with CMake on Linux (also the Raspberry Pi, 32-bit and 64-bit), Windows and macOS (one library for Apple silicon and Intel), with packages for each from the CI: Debian packages for amd64, arm64 and armhf, a tar.gz for Linux, a ZIP for Windows and a tar.gz for macOS.
+- New solar calculation (the NOAA formulas): sunrise, sunset and noon within about a minute, and correct near the poles (no sunrise in the polar night, no sunset under the midnight sun: those events are not sent). The old calculation was off by up to several minutes and wrong in some time zones.
+- New events: nautical and astronomical twilight, morning and evening (CLASS1.INFORMATION 54-57), off by default.
+- The day's times are calculated at local midnight, follow daylight saving time and are written to the log with the day length and the sun's highest altitude.
+- The configuration file is read correctly: the old code read "zone", "subzone", "longitude" and "latitude" into the wrong settings, and the "enable" settings had other names than the documentation. Both "enable-sunrise" and the older "sunrise-enable" are read, and numbers can be strings as in old configurations. A bad latitude or longitude makes the driver refuse to start.
+- Logging with spdlog to the console and a rotating file, as in the other drivers.
+- A simulated clock ("simulate-clock") to try a configuration without waiting a day.
+- Offsets: any sun or moon event earlier or later ("offsets" : { "sunset" : "-15m" }), and "event-types" to send one with another class and type.
+- Moon events: moonrise, moonset, new moon, first quarter, full moon and last quarter (CLASS1.INFORMATION 78, 79 and 80), off by default.
+- A schedule: any event at a time of day or relative to a sun or moon event ("06:30", "sunset-15m"), on chosen weekdays, with its own class, type, priority, GUID and data.
+- Periodic events: any event at an interval, aligned to the clock or not, all day or in a window ("from sunset to 23:00").
+- Event data templates: fixed bytes and values filled in when the event is sent (the local or UTC time, a counter, the sun's and moon's position, the moon phase, random numbers, variables), in any width, signed or float, or as text.
+- Variables, set in the configuration, by HLO, or from events the driver receives (any format, or a VSCP Level I measurement).
+- Sun and moon position as measurements (CLASS1.MEASUREMENT or CLASS2.MEASUREMENT_FLOAT, angle in degrees) at an interval.
+- Time broadcasts: CLASS1.INFORMATION DateTime, Date, Time and Weekday at an interval.
+- A presence simulation: lamps on and off at random times in an evening window, turned on and off by events or HLO.
+- The state at start: the latest sun event is sent when the driver starts, so nodes know whether it is day or night.
+- HLO commands (JSON over CLASS2.HLO): get-times, get-position, get-state, get-schedule, get-variables, get-variable, set-variable, presence, send-state, fire, recalculate and help.
+- The driver no longer needs OpenSSL, expat or the vscp submodule: the VSCP headers are fetched by CMake.
+- Removed: the old remote variables over HLO (the old code parsed no HLO commands; the new HLO commands replace them) and the "new calculation" event at midnight (it used CLASS2.VSCPD type 12, which is another event).
+- Tests: the solar and lunar calculations against published times and PyEphem, the data templates, and the driver through the Level II API with a simulated clock (sun and moon events, offsets, schedule, periodic events, variables, positions, time broadcasts, presence simulation, HLO).
+- A manual (docsify, on GitHub Pages and as a PDF) with diagrams of the sun and the events, a man page and CI badges.
+- Replaced the external README logo with a locally included VSCP logo.
 - The vscp submodule (vscp) points to the latest vscp master (d75d4f5c6)
 - Updated copyright (ae5ecf4)
 - Changed config file to JSON (5887aad)

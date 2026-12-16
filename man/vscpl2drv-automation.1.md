@@ -1,89 +1,124 @@
-% vscpl2drv-automation(1) VSCP Level II Logger Driver
-% Åke Hedmann, Grodans Paradis AB
-% September 28, 2019
+% VSCPL2DRV-AUTOMATION(1) VSCP Level II driver
+% Åke Hedman, Grodans Paradis AB
+% December 2026
 
 # NAME
 
-vscpl2drv-automation - VSCP Level I Socketcan Driver
+vscpl2drv-automation - VSCP Level II driver for sun and moon events, schedules and periodic events
 
 # SYNOPSIS
 
-vscpl2drv-automation
+**libvscpl2drv-automation.so** (Linux), **libvscpl2drv-automation.dylib** (macOS), **vscpl2drv-automation.dll** (Windows)
+
+A VSCP Level II driver. It is loaded by the VSCP daemon (**vscpd**(8)), VSCP Works or any other program that uses the VSCP Level II driver API, and is configured with the JSON configuration file described below. The path of the configuration file is given to the driver when it is opened (**path-config** in the daemon's driver configuration).
 
 # DESCRIPTION
 
-This driver interface SocketCAN, the official CAN API of the Linux kernel, has been included in the kernel for a long time now. Meanwhile, the official Linux repository has device drivers for all major CAN chipsets used in various architectures and bus types. SocketCAN offers the user a multiuser capable as well as hardware independent socket-based API for CAN based communication and configuration. Socketcan nowadays give access to the major CAN adapters that is available on the market. Note that as CAN only can handle Level I events only events up to class < 1024 can be sent to this device. Other events will be filtered out.
+The driver calculates where the sun is for a place (**latitude**, **longitude**) and sends a CLASS1.INFORMATION event (class 20) when
 
-## Configuration
+* astronomical twilight begins (type 56) and ends (type 57): the sun 18 degrees below the horizon,
+* nautical twilight begins (type 54) and ends (type 55): 12 degrees below,
+* civil twilight begins (type 52, "sunrise-twilight") and ends (type 53, "sunset-twilight"): 6 degrees below,
+* the sun rises (type 44) and sets (type 45): its upper edge on the horizon, with the refraction of the air,
+* it is solar noon (type 58): the sun at its highest.
 
-The *configuration string* is the first configuration data that is read by the driver. The driver will, after it is read and parsed, ask the server for driver specific configuration data. This data is fetched with the same pattern for all drivers. Variables are formed by the driver name + some driver specific remote variable name. If this variable exist and contains data it will be used as configuration for the driver regardless of the content of the configuration string.
+Data bytes 0-2 are **index**, **zone** and **subzone**. The event's time is the UTC time it is sent. Near the poles an event that does not happen on a day (no sunset at midsummer, no sunrise in the polar night) is not sent.
 
-### Adding the driver to the VSCP daemon.
+It can also send moonrise (CLASS1.INFORMATION 78), moonset (79) and the moon's phases (80, data byte 3: 0 new, 1 first quarter, 2 full, 3 last quarter); events of any class and type at times of day or relative to the sun (**schedule**) or at intervals (**periodic**), with data built from a template; the sun's and the moon's position as measurements; date and time events; and a presence simulation that turns lamps on and off at random. At start it sends the latest sun event, so nodes know whether it is day or night.
 
-Add the driver to the vscpd configuration file (default location */etc/vscp/vscpd.conf*). THis entry looks the same for all level II drivers.
+The times are planned a day ahead in the computer's time zone and written to the log, with the day length.
 
-```xml
-<driver enable="true" >
-    <name>socketcan1</name>
-    <path>/usr/lib/vscpl2drv_socketcan.so</path>
-    <config>can</config>
-    <guid>FF:FF:FF:FF:FF:FF:FF:FE:B8:27:EB:0A:11:02:00:00</guid>
-</driver>
+The driver answers CLASS2.HLO commands (JSON, to the driver's GUID): get-times, get-position, get-state, get-schedule, get-variables, get-variable, set-variable, presence, send-state, fire, recalculate and help. It reads variables from events that match a **variables** entry's **from-event**, and turns the presence simulation on and off with its **control** events.
+
+# CONFIGURATION
+
+```json
+{
+  "debug" : false,
+  "latitude" : 61.7441833,
+  "longitude" : 15.1604167,
+  "index" : 0,
+  "zone" : 0,
+  "subzone" : 0,
+  "enable-astronomical-sunrise-twilight" : false,
+  "enable-nautical-sunrise-twilight" : false,
+  "enable-sunrise-twilight" : true,
+  "enable-sunrise" : true,
+  "enable-noon" : true,
+  "enable-sunset" : true,
+  "enable-sunset-twilight" : true,
+  "enable-nautical-sunset-twilight" : false,
+  "enable-astronomical-sunset-twilight" : false,
+  "max-queue-size" : 32000,
+  "logging" : { "file-enable-log" : true, "file-path" : "/var/log/vscp/vscpl2drv-automation.log" }
+}
 ```
 
-* **name** is the name of the driver. Set a name that has some meaning for you.
-* **path** points to the location where the driver is installed.
-* **config** is the configuration string. This string contains configuration  entries separated by semicolon.
-* **guid** is the GUID that should be used to referee to this driver and devices handled by it. If you set a GUID (and you should) the two least significant digits should be set to zero. If absent or not set the VSCP daemon will set a GUID for you.
+**latitude**, **longitude**
+:   The place in decimal degrees: north and east positive. Required in practice: without them Los, Sweden is used.
 
-In the configuration example above the driver will fetch configuration data from the server from variables *socketcan1_interface*, *socketcan1_filter* and  *socketcan1_mask*
+**index**, **zone**, **subzone**
+:   Data bytes 0-2 of the events (0-255).
 
-### Configuration string
+**enable-**_event_
+:   true to send the event. Sunrise, sunset, civil twilight and noon are on by default; nautical and astronomical twilight, moonrise, moonset, new-moon, first-quarter, full-moon and last-quarter off.
 
-```bash
-interface
-```
+**offsets**
+:   { "sunset" : "-15m", "sunrise" : 30 }: an event earlier (negative) or later. Minutes, or "1h15m", "90s", "-00:45".
 
-#### Interface
+**event-types**
+:   { "sunset" : { "class" : 30, "type" : 5 } }: a built-in event with another class and type.
 
-The parameter interface is the socketcan interface to use. Typically this is can0, can0, can1... Defaults is vcan0, the first virtual interface. If the remote variable **prefix**_interface is available it will be used instead of the configuration value. "**prefix**" is the name given to the driver in *vscpd.conf*
+**send-state-at-start**
+:   false: do not send the latest sun event at start. Default true.
 
-### Remote variables
+**schedule**
+:   [ { "name", "time" ("06:30", "sunset-15m"), "days" ("weekdays", "sat,sun", ["mon","wed"]), "class", "type", "priority", "guid", "index", "zone", "subzone", "data", "enable" } ].
 
-The following configuration remote variables are defined
+**periodic**
+:   [ { "name", "interval" (seconds), "align", "at-start", "from", "to", "days", "class", "type", ... "data" } ].
 
-| Remote variable name | Type   | Description |
- | ------------- | ----   | -----------   |
- | **_interface**    | string | The socketcan interface to use. Typically this is “can0, can0, can1...” Defaults is vcan0 the first virtual interface. |
- | **_filter**       | string | Standard VSCP filter in string form. 1,0x0000,0x0006,ff:ff:ff:ff:ff:ff:ff:01:00:00:00:00:00:00:00:00 as priority,class,type,GUID Used to filter what events that is received from the socketcan interface. If not give all events are received. |
- | **_mask**         | string | Standard VSCP mask in string form. 1,0x0000,0x0006,ff:ff:ff:ff:ff:ff:ff:01:00:00:00:00:00:00:00:00 as priority,class,type,GUID Used to filter what events that is received from the socketcan interface. If not give all events are received.   |
- | **config** | json | All of the above as a JSON object. |
+**data**
+:   A list of bytes (0-255) and strings. A string that is one {value} puts it in the data; other strings are text. Values: index, zone, subzone, counter, year, month, day, hour, minute, second, weekday, yearday, utc-year ... utc-second, unixtime, latitude, longitude, sun-elevation, sun-azimuth, sun-declination, is-day, moon-elevation, moon-azimuth, moon-illumination, moon-phase, moon-age, moon-distance, random, random:lo-hi, var:name, datetime, date, time. A format follows a colon (u8, i8, u16, i16, u32, i32, u64, i64, f32, f64, str) and a scale a star: {sun-elevation*10:i16}. Big-endian. Classes below 512 are cut to 8 bytes.
 
+**variables**
+:   [ { "name", "value", "from-event" : { "class", "type", "index", "offset", "format" (u8 ... f64, str, measurement) } } ].
 
----
+**sun-position**, **moon-position**
+:   { "enable", "interval" (300), "vscp-class" (10 or 1060), "elevation-index", "azimuth-index", "zone", "subzone", "only-above-horizon" }.
 
-There are many Level I/II/III drivers available in VSCP & Friends framework that can be used with both VSCP Works and the VSCP Daemon and added to that Level II and Level III drivers that can be used with the VSCP Daemon.
+**time-broadcast**
+:   { "enable", "interval" (60), "events" (datetime, date, time, weekday), "index", "zone", "subzone" }.
 
-Level I drivers is documented [here](https://grodansparadis.gitbooks.io/the-vscp-daemon/level_i_drivers.html).
+**presence-simulation**
+:   { "enable", "from", "to", "days", "on-minutes" [min, max], "off-minutes" [min, max], "class", "on-type", "off-type", "outputs" [ { "index", "zone", "subzone" } ], "control" { "class", "on-type", "off-type", "index" } }.
 
-Level II drivers is documented [here](https://grodansparadis.gitbooks.io/the-vscp-daemon/level_ii_drivers.html)
+**hlo**
+:   false: ignore HLO commands. Default true.
 
-Level III drivers is documented [here](https://grodansparadis.gitbooks.io/the-vscp-daemon/level_iii_drivers.html)
+**random-seed**
+:   A number, to make the random choices repeat.
+
+**debug**
+:   true for debug output in the log.
+
+**max-queue-size**
+:   Events waiting to be read by the host before new ones are dropped.
+
+**logging**
+:   console-enable-log, console-log-level, console-pattern, file-enable-log, file-log-level, file-pattern, file-path, file-max-size, file-max-files.
+
+**simulate-clock**
+:   For testing: { "start" : "2026-06-21T00:00:00Z", "speed" : 3600 } runs the driver's clock from the start time (UTC), speed times faster.
+
+# FILES
+
+*/var/lib/vscp/drivers/level2/libvscpl2drv-automation.so*
+:   The driver (Debian package).
+
+*/usr/share/vscpl2drv-automation/automation.json*
+:   A sample configuration.
 
 # SEE ALSO
 
-`vscpd` (8).
-`uvscpd` (8).
-`vscpworks` (1).
-`vscpcmd` (1).
-`vscp-makepassword` (1).
-`vscphelperlib` (1).
-
-The VSCP project homepage is here <https://www.vscp.org>.
-
-The [manual](https://grodansparadis.gitbooks.io/the-vscp-daemon) for vscpd contains full documentation. Other documentation can be found here <https://grodansparadis.gitbooks.io>.
-
-The vscpd source code may be downloaded from <https://github.com/grodansparadis/vscp>. Source code for other system components of VSCP & Friends are here <https://github.com/grodansparadis>
-
-# COPYRIGHT
-Copyright 2000-2019 Åke Hedman, Grodans Paradis AB - MIT license.
+**vscpd**(8). The manual: https://grodansparadis.github.io/vscpl2drv-automation/

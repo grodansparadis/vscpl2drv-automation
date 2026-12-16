@@ -1,0 +1,69 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='470' viewBox='0 0 900 470' font-family='Helvetica, Arial, sans-serif'>
+<rect width='900' height='470' fill='white'/>
+<text x='450.0' y='30' font-size='17' font-weight='bold' text-anchor='middle' fill='#222'>Stockholm, 20 March 2026: the sun and the events of a day</text>
+<rect x='70' y='60.0' width='790' height='170.0' fill='#fff4c2'/>
+<text x='80' y='80.0' font-size='12' text-anchor='start' fill='#334'>day</text>
+<rect x='70' y='230.0' width='790' height='28.3' fill='#cfe3f7'/>
+<text x='465.0' y='248.2' font-size='12' text-anchor='middle' fill='#334'>civil twilight</text>
+<rect x='70' y='258.3' width='790' height='28.3' fill='#9fbfe3'/>
+<text x='465.0' y='276.5' font-size='12' text-anchor='middle' fill='#fff'>nautical twilight</text>
+<rect x='70' y='286.7' width='790' height='28.3' fill='#6f8fc0'/>
+<text x='465.0' y='304.8' font-size='12' text-anchor='middle' fill='#fff'>astronomical twilight</text>
+<rect x='70' y='315.0' width='790' height='85.0' fill='#3a4f7a'/>
+<text x='465.0' y='361.5' font-size='12' text-anchor='middle' fill='#fff'>night</text>
+<text x='62' y='404.0' font-size='11' text-anchor='end' fill='#555'>-36&#176;</text>
+<text x='62' y='375.7' font-size='11' text-anchor='end' fill='#555'>-30&#176;</text>
+<text x='62' y='347.3' font-size='11' text-anchor='end' fill='#555'>-24&#176;</text>
+<text x='62' y='319.0' font-size='11' text-anchor='end' fill='#555'>-18&#176;</text>
+<text x='62' y='290.7' font-size='11' text-anchor='end' fill='#555'>-12&#176;</text>
+<text x='62' y='262.3' font-size='11' text-anchor='end' fill='#555'>-6&#176;</text>
+<text x='62' y='234.0' font-size='11' text-anchor='end' fill='#555'>0&#176;</text>
+<text x='62' y='205.7' font-size='11' text-anchor='end' fill='#555'>6&#176;</text>
+<text x='62' y='177.3' font-size='11' text-anchor='end' fill='#555'>12&#176;</text>
+<text x='62' y='149.0' font-size='11' text-anchor='end' fill='#555'>18&#176;</text>
+<text x='62' y='120.7' font-size='11' text-anchor='end' fill='#555'>24&#176;</text>
+<text x='62' y='92.3' font-size='11' text-anchor='end' fill='#555'>30&#176;</text>
+<text x='62' y='64.0' font-size='11' text-anchor='end' fill='#555'>36&#176;</text>
+<line x1='70' y1='230.0' x2='860' y2='230.0' stroke='#c77700' stroke-width='1.5'/>
+<line x1='70.0' y1='400' x2='70.0' y2='405' stroke='#555'/>
+<text x='70.0' y='420' font-size='11' text-anchor='middle' fill='#555'>00:00</text>
+<line x1='168.8' y1='400' x2='168.8' y2='405' stroke='#555'/>
+<text x='168.8' y='420' font-size='11' text-anchor='middle' fill='#555'>03:00</text>
+<line x1='267.5' y1='400' x2='267.5' y2='405' stroke='#555'/>
+<text x='267.5' y='420' font-size='11' text-anchor='middle' fill='#555'>06:00</text>
+<line x1='366.2' y1='400' x2='366.2' y2='405' stroke='#555'/>
+<text x='366.2' y='420' font-size='11' text-anchor='middle' fill='#555'>09:00</text>
+<line x1='465.0' y1='400' x2='465.0' y2='405' stroke='#555'/>
+<text x='465.0' y='420' font-size='11' text-anchor='middle' fill='#555'>12:00</text>
+<line x1='563.8' y1='400' x2='563.8' y2='405' stroke='#555'/>
+<text x='563.8' y='420' font-size='11' text-anchor='middle' fill='#555'>15:00</text>
+<line x1='662.5' y1='400' x2='662.5' y2='405' stroke='#555'/>
+<text x='662.5' y='420' font-size='11' text-anchor='middle' fill='#555'>18:00</text>
+<line x1='761.2' y1='400' x2='761.2' y2='405' stroke='#555'/>
+<text x='761.2' y='420' font-size='11' text-anchor='middle' fill='#555'>21:00</text>
+<line x1='860.0' y1='400' x2='860.0' y2='405' stroke='#555'/>
+<text x='860.0' y='420' font-size='11' text-anchor='middle' fill='#555'>24:00</text>
+<text x='465.0' y='440' font-size='12' text-anchor='middle' fill='#555'>local time</text>
+<text x='20' y='230.0' font-size='12' text-anchor='middle' fill='#555' transform='rotate(-90 20 230.0)'>sun above the horizon</text>
+<polyline points='70.0,376.0 72.7,375.9 75.5,375.7 78.2,375.4 81.0,375.1 83.7,374.7 86.5,374.2 89.2,373.6 91.9,373.0 94.7,372.2 97.4,371.4 100.2,370.6 102.9,369.7 105.7,368.6 108.4,367.6 111.1,366.4 113.9,365.2 116.6,363.9 119.4,362.6 122.1,361.2 124.9,359.7 127.6,358.2 130.3,356.6 133.1,354.9 135.8,353.2 138.6,351.4 141.3,349.6 144.1,347.7 146.8,345.8 149.5,343.8 152.3,341.8 155.0,339.7 157.8,337.6 160.5,335.4 163.3,333.2 166.0,330.9 168.8,328.6 171.5,326.2 174.2,323.8 177.0,321.4 179.7,318.9 182.5,316.4 185.2,313.9 188.0,311.3 190.7,308.7 193.4,306.1 196.2,303.4 198.9,300.7 201.7,298.0 204.4,295.3 207.2,292.5 209.9,289.7 212.6,286.9 215.4,284.1 218.1,281.2 220.9,278.3 223.6,275.5 226.4,272.6 229.1,269.6 231.8,266.7 234.6,263.8 237.3,260.8 240.1,257.8 242.8,254.8 245.6,251.9 248.3,248.9 251.0,245.9 253.8,242.9 256.5,239.8 259.3,236.8 262.0,233.8 264.8,230.8 267.5,227.8 270.2,224.8 273.0,221.8 275.7,218.7 278.5,215.7 281.2,212.7 284.0,209.7 286.7,206.8 289.4,203.8 292.2,200.8 294.9,197.8 297.7,194.9 300.4,192.0 303.2,189.0 305.9,186.1 308.6,183.3 311.4,180.4 314.1,177.5 316.9,174.7 319.6,171.9 322.4,169.1 325.1,166.3 327.8,163.6 330.6,160.9 333.3,158.2 336.1,155.5 338.8,152.9 341.6,150.3 344.3,147.7 347.0,145.2 349.8,142.7 352.5,140.2 355.3,137.8 358.0,135.4 360.8,133.0 363.5,130.7 366.2,128.5 369.0,126.2 371.7,124.1 374.5,121.9 377.2,119.8 380.0,117.8 382.7,115.8 385.5,113.9 388.2,112.0 390.9,110.2 393.7,108.4 396.4,106.7 399.2,105.0 401.9,103.4 404.7,101.9 407.4,100.4 410.1,99.0 412.9,97.7 415.6,96.4 418.4,95.2 421.1,94.0 423.9,92.9 426.6,91.9 429.3,91.0 432.1,90.1 434.8,89.3 437.6,88.6 440.3,88.0 443.1,87.4 445.8,86.9 448.5,86.5 451.3,86.1 454.0,85.8 456.8,85.6 459.5,85.5 462.3,85.5 465.0,85.5 467.7,85.6 470.5,85.8 473.2,86.0 476.0,86.4 478.7,86.8 481.5,87.3 484.2,87.8 486.9,88.4 489.7,89.2 492.4,89.9 495.2,90.8 497.9,91.7 500.7,92.7 503.4,93.8 506.1,94.9 508.9,96.1 511.6,97.4 514.4,98.7 517.1,100.1 519.9,101.5 522.6,103.1 525.3,104.6 528.1,106.3 530.8,108.0 533.6,109.7 536.3,111.5 539.1,113.4 541.8,115.3 544.5,117.3 547.3,119.3 550.0,121.4 552.8,123.5 555.5,125.7 558.3,127.9 561.0,130.1 563.8,132.4 566.5,134.8 569.2,137.2 572.0,139.6 574.7,142.0 577.5,144.5 580.2,147.0 583.0,149.6 585.7,152.2 588.4,154.8 591.2,157.5 593.9,160.1 596.7,162.8 599.4,165.6 602.2,168.3 604.9,171.1 607.6,173.9 610.4,176.7 613.1,179.6 615.9,182.4 618.6,185.3 621.4,188.2 624.1,191.1 626.8,194.0 629.6,197.0 632.3,199.9 635.1,202.9 637.8,205.8 640.6,208.8 643.3,211.8 646.0,214.8 648.8,217.8 651.5,220.8 654.3,223.8 657.0,226.8 659.8,229.8 662.5,232.8 665.2,235.8 668.0,238.8 670.7,241.8 673.5,244.8 676.2,247.8 679.0,250.8 681.7,253.7 684.4,256.7 687.2,259.7 689.9,262.6 692.7,265.6 695.4,268.5 698.2,271.4 700.9,274.3 703.6,277.2 706.4,280.0 709.1,282.9 711.9,285.7 714.6,288.5 717.4,291.3 720.1,294.0 722.8,296.7 725.6,299.4 728.3,302.1 731.1,304.8 733.8,307.4 736.6,310.0 739.3,312.5 742.0,315.1 744.8,317.5 747.5,320.0 750.3,322.4 753.0,324.8 755.8,327.1 758.5,329.4 761.2,331.7 764.0,333.9 766.7,336.1 769.5,338.2 772.2,340.3 775.0,342.3 777.7,344.3 780.5,346.2 783.2,348.0 785.9,349.9 788.7,351.6 791.4,353.3 794.2,355.0 796.9,356.5 799.7,358.1 802.4,359.5 805.1,360.9 807.9,362.3 810.6,363.5 813.4,364.7 816.1,365.8 818.9,366.9 821.6,367.9 824.3,368.8 827.1,369.7 829.8,370.5 832.6,371.2 835.3,371.8 838.1,372.4 840.8,372.9 843.5,373.3 846.3,373.6 849.0,373.9 851.8,374.1 854.5,374.2 857.3,374.2 860.0,374.1' fill='none' stroke='#d62728' stroke-width='3'/>
+<rect x='70' y='60' width='790' height='340' fill='none' stroke='#888'/>
+<circle cx='184.0' cy='315.0' r='5' fill='white' stroke='#d62728' stroke-width='2.5'/>
+<text x='175.0' y='309.0' font-size='11' font-weight='bold' text-anchor='end' fill='#222' stroke='white' stroke-width='3' paint-order='stroke'>03:27 (56)</text>
+<circle cx='212.9' cy='286.7' r='5' fill='white' stroke='#d62728' stroke-width='2.5'/>
+<text x='203.9' y='280.7' font-size='11' font-weight='bold' text-anchor='end' fill='#222' stroke='white' stroke-width='3' paint-order='stroke'>04:20 (54)</text>
+<circle cx='239.6' cy='258.3' r='5' fill='white' stroke='#d62728' stroke-width='2.5'/>
+<text x='230.6' y='252.3' font-size='11' font-weight='bold' text-anchor='end' fill='#222' stroke='white' stroke-width='3' paint-order='stroke'>05:09 (52)</text>
+<circle cx='261.9' cy='233.9' r='5' fill='white' stroke='#d62728' stroke-width='2.5'/>
+<text x='252.9' y='227.9' font-size='11' font-weight='bold' text-anchor='end' fill='#222' stroke='white' stroke-width='3' paint-order='stroke'>05:49 (44)</text>
+<circle cx='663.5' cy='233.9' r='5' fill='white' stroke='#d62728' stroke-width='2.5'/>
+<text x='672.5' y='227.9' font-size='11' font-weight='bold' text-anchor='start' fill='#222' stroke='white' stroke-width='3' paint-order='stroke'>18:01 (45)</text>
+<circle cx='685.9' cy='258.3' r='5' fill='white' stroke='#d62728' stroke-width='2.5'/>
+<text x='694.9' y='252.3' font-size='11' font-weight='bold' text-anchor='start' fill='#222' stroke='white' stroke-width='3' paint-order='stroke'>18:42 (53)</text>
+<circle cx='712.9' cy='286.7' r='5' fill='white' stroke='#d62728' stroke-width='2.5'/>
+<text x='721.9' y='280.7' font-size='11' font-weight='bold' text-anchor='start' fill='#222' stroke='white' stroke-width='3' paint-order='stroke'>19:31 (55)</text>
+<circle cx='742.0' cy='315.0' r='5' fill='white' stroke='#d62728' stroke-width='2.5'/>
+<text x='751.0' y='309.0' font-size='11' font-weight='bold' text-anchor='start' fill='#222' stroke='white' stroke-width='3' paint-order='stroke'>20:24 (57)</text>
+<circle cx='462.4' cy='85.5' r='5' fill='white' stroke='#d62728' stroke-width='2.5'/>
+<text x='462.4' y='73.5' font-size='12' font-weight='bold' text-anchor='middle' fill='#222'>noon 11:55 (58)</text>
+<text x='70' y='458' font-size='11.5' fill='#555'>Each circle is an event, with its CLASS1.INFORMATION type in brackets. The driver sends the events that are enabled.</text>
+</svg>

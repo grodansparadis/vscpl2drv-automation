@@ -1,2 +1,0 @@
-linux/vscpl2drv-automation.so /var/lib/vscp/drivers/level2/
-install_files/vscpl2drv-automation.conf /var/lib/vscp/vscpd
