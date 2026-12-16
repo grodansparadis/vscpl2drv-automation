@@ -7,6 +7,10 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+## v2026.12.3 - 2026-12-16
+
+First release of the rewritten driver, for Linux, the Raspberry Pi (32-bit and 64-bit), Windows and macOS.
+
 - The driver is rewritten and builds with CMake on Linux (also the Raspberry Pi, 32-bit and 64-bit), Windows and macOS (one library for Apple silicon and Intel), with packages for each from the CI: Debian packages for amd64, arm64 and armhf, a tar.gz for Linux, a ZIP for Windows and a tar.gz for macOS.
 - New solar calculation (the NOAA formulas): sunrise, sunset and noon within about a minute, and correct near the poles (no sunrise in the polar night, no sunset under the midnight sun: those events are not sent). The old calculation was off by up to several minutes and wrong in some time zones.
 - New events: nautical and astronomical twilight, morning and evening (CLASS1.INFORMATION 54-57), off by default.
