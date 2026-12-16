@@ -7,6 +7,13 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+- The moon events have their own CLASS1.INFORMATION types: 89 Moonrise,
+  90 Moonset, 91 New moon, 92 First quarter moon, 93 Full moon and 94 Last
+  quarter moon (they were 78 Rising, 79 Falling and 80 Updated with the phase
+  in data byte 3). Data is index, zone and subzone, as for the sun events.
+- Normalized integer measurements read by the driver used only five bits of
+  the exponent (mask 0x1F); the exponent has seven (0x7F).
+
 ## v2026.12.3 - 2026-12-16
 
 First release of the rewritten driver, for Linux, the Raspberry Pi (32-bit and 64-bit), Windows and macOS.

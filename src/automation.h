@@ -49,6 +49,8 @@
 
 #include <vscp.h>
 
+#include "moontypes.h"
+
 #include "eventdata.h"
 
 using json = nlohmann::json;

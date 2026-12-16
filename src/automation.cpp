@@ -329,7 +329,7 @@ decodeMeasurement(const uint8_t *p, size_t size, double &value)
       if (n < 2) {
         return false;
       }
-      int exp   = d[0] & 0x1F;
+      int exp   = d[0] & 0x7F; // sign (bit 7) and magnitude (bits 0-6)
       int64_t v = (d[1] & 0x80) ? -1 : 0;
       for (size_t i = 1; i < n && i < 9; i++) {
         v = static_cast<int64_t>((static_cast<uint64_t>(v) << 8) | d[i]);
@@ -371,12 +371,12 @@ CAutomationDrv::builtinDefs(void)
       VSCP_CLASS1_INFORMATION, VSCP_TYPE_INFORMATION_NAUTICAL_SUNSET_TWILIGHT_START, false },
     { "astronomical-sunset-twilight", builtinKind::SUN_ALT, SUN_ALT_ASTRONOMICAL, false, 0,
       VSCP_CLASS1_INFORMATION, VSCP_TYPE_INFORMATION_ASTRONOMICAL_SUNSET_TWILIGHT_START, false },
-    { "moonrise", builtinKind::MOON_RISE, 0, true, 0, VSCP_CLASS1_INFORMATION, VSCP_TYPE_INFORMATION_RISING, false },
-    { "moonset", builtinKind::MOON_SET, 0, false, 0, VSCP_CLASS1_INFORMATION, VSCP_TYPE_INFORMATION_FALLING, false },
-    { "new-moon", builtinKind::MOON_PHASE, 0, false, 0, VSCP_CLASS1_INFORMATION, VSCP_TYPE_INFORMATION_UPDATED, false },
-    { "first-quarter", builtinKind::MOON_PHASE, 0, false, 1, VSCP_CLASS1_INFORMATION, VSCP_TYPE_INFORMATION_UPDATED, false },
-    { "full-moon", builtinKind::MOON_PHASE, 0, false, 2, VSCP_CLASS1_INFORMATION, VSCP_TYPE_INFORMATION_UPDATED, false },
-    { "last-quarter", builtinKind::MOON_PHASE, 0, false, 3, VSCP_CLASS1_INFORMATION, VSCP_TYPE_INFORMATION_UPDATED, false },
+    { "moonrise", builtinKind::MOON_RISE, 0, true, 0, VSCP_CLASS1_INFORMATION, VSCP_TYPE_INFORMATION_MOONRISE, false },
+    { "moonset", builtinKind::MOON_SET, 0, false, 0, VSCP_CLASS1_INFORMATION, VSCP_TYPE_INFORMATION_MOONSET, false },
+    { "new-moon", builtinKind::MOON_PHASE, 0, false, 0, VSCP_CLASS1_INFORMATION, VSCP_TYPE_INFORMATION_NEW_MOON, false },
+    { "first-quarter", builtinKind::MOON_PHASE, 0, false, 1, VSCP_CLASS1_INFORMATION, VSCP_TYPE_INFORMATION_FIRST_QUARTER_MOON, false },
+    { "full-moon", builtinKind::MOON_PHASE, 0, false, 2, VSCP_CLASS1_INFORMATION, VSCP_TYPE_INFORMATION_FULL_MOON, false },
+    { "last-quarter", builtinKind::MOON_PHASE, 0, false, 3, VSCP_CLASS1_INFORMATION, VSCP_TYPE_INFORMATION_LAST_QUARTER_MOON, false },
   };
   return defs;
 }
@@ -1509,9 +1509,6 @@ CAutomationDrv::sendBuiltin(size_t def, double t, bool bState)
   const builtinDef &d = builtinDefs()[def];
   const builtinCfg &c = m_builtins[def];
   std::vector<uint8_t> data = { m_index, m_zone, m_subzone };
-  if (builtinKind::MOON_PHASE == d.kind) {
-    data.push_back(static_cast<uint8_t>(d.quarter));
-  }
   spdlog::info("{}{} ({})", bState ? "State at start: " : "", d.name, localTimeStr(t, true));
   sendEvent(c.vscpClass, c.vscpType, 3, nullptr, data, t);
 }

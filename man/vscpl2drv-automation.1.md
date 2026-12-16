@@ -24,7 +24,7 @@ The driver calculates where the sun is for a place (**latitude**, **longitude**)
 
 Data bytes 0-2 are **index**, **zone** and **subzone**. The event's time is the UTC time it is sent. Near the poles an event that does not happen on a day (no sunset at midsummer, no sunrise in the polar night) is not sent.
 
-It can also send moonrise (CLASS1.INFORMATION 78), moonset (79) and the moon's phases (80, data byte 3: 0 new, 1 first quarter, 2 full, 3 last quarter); events of any class and type at times of day or relative to the sun (**schedule**) or at intervals (**periodic**), with data built from a template; the sun's and the moon's position as measurements; date and time events; and a presence simulation that turns lamps on and off at random. At start it sends the latest sun event, so nodes know whether it is day or night.
+It can also send moonrise (CLASS1.INFORMATION 89), moonset (90) and the moon's phases (91 new moon, 92 first quarter, 93 full moon, 94 last quarter); events of any class and type at times of day or relative to the sun (**schedule**) or at intervals (**periodic**), with data built from a template; the sun's and the moon's position as measurements; date and time events; and a presence simulation that turns lamps on and off at random. At start it sends the latest sun event, so nodes know whether it is day or night.
 
 The times are planned a day ahead in the computer's time zone and written to the log, with the day length.
 

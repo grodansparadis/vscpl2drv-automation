@@ -24,9 +24,12 @@ The sun and moon events are CLASS1.INFORMATION (class 20) with three data bytes 
 
 | Type | Event | The moon |
 |------|-------|----------|
-| 78 | Rising | Moonrise: the upper edge on the horizon |
-| 79 | Falling | Moonset |
-| 80 | Updated | A new phase: data byte 3 is 0 new moon, 1 first quarter, 2 full moon, 3 last quarter |
+| 89 | Moonrise | The upper edge on the horizon, rising |
+| 90 | Moonset | The upper edge on the horizon, setting |
+| 91 | New moon | |
+| 92 | First quarter moon | Half moon, waxing |
+| 93 | Full moon | |
+| 94 | Last quarter moon | Half moon, waning |
 
 The moon rises and sets about 50 minutes later each day, so some days have no moonrise or no moonset. The phases come about once a week each; on most days there is none.
 

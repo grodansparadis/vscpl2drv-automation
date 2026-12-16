@@ -91,14 +91,14 @@ Decimal degrees, as most map services show them (in Google Maps or OpenStreetMap
 | `enable-sunset-twilight` | 20/53 Civil sunset twilight time | 6° below, setting: lights are needed | on |
 | `enable-nautical-sunset-twilight` | 20/55 Nautical sunset twilight time | 12° below, setting | off |
 | `enable-astronomical-sunset-twilight` | 20/57 Astronomical sunset twilight time | 18° below, setting: fully dark | off |
-| `enable-moonrise` | 20/78 Rising | The upper edge of the moon on the horizon, rising | off |
-| `enable-moonset` | 20/79 Falling | The moon sets | off |
-| `enable-new-moon` | 20/80 Updated, data byte 3 = 0 | New moon | off |
-| `enable-first-quarter` | 20/80 Updated, byte 3 = 1 | First quarter (half moon, waxing) | off |
-| `enable-full-moon` | 20/80 Updated, byte 3 = 2 | Full moon | off |
-| `enable-last-quarter` | 20/80 Updated, byte 3 = 3 | Last quarter (half moon, waning) | off |
+| `enable-moonrise` | 20/89 Moonrise | The upper edge of the moon on the horizon, rising | off |
+| `enable-moonset` | 20/90 Moonset | The moon sets | off |
+| `enable-new-moon` | 20/91 New moon | New moon | off |
+| `enable-first-quarter` | 20/92 First quarter moon | First quarter (half moon, waxing) | off |
+| `enable-full-moon` | 20/93 Full moon | Full moon | off |
+| `enable-last-quarter` | 20/94 Last quarter moon | Last quarter (half moon, waning) | off |
 
-20 is CLASS1.INFORMATION. The older names (`sunrise-enable` and so on) are also read. The VSCP specification has no event types for the moon, so the general Rising, Falling and Updated types are used; give them other types with `event-types` if that suits your system better.
+20 is CLASS1.INFORMATION. The older names (`sunrise-enable` and so on) are also read. All events carry index, zone and subzone in data bytes 0-2. Up to version 2026.12.3 the moon events were the general Rising (78), Falling (79) and Updated (80, with the phase in data byte 3); `event-types` can give them those types again if nodes expect them (the phase byte is no longer sent).
 
 ### Offsets
 

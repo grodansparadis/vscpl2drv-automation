@@ -53,6 +53,7 @@
 #include <vscp.h>
 
 #include "astro.h"
+#include "moontypes.h"
 #include "eventdata.h"
 
 typedef long (*fnOpen)(const char *, const char *);
@@ -697,15 +698,15 @@ main(int argc, char *argv[])
         }
         bRise |= (VSCP_TYPE_INFORMATION_SUNRISE == r.ev.vscp_type) && (std::fabs(r.time - (sunrise + 900)) <= 1);
         bSet |= (VSCP_TYPE_INFORMATION_SUNSET == r.ev.vscp_type) && (std::fabs(r.time - (sunset - 1800)) <= 1);
-        bMoonRise |= (VSCP_TYPE_INFORMATION_RISING == r.ev.vscp_type) && (std::fabs(r.time - mrise) <= 1) && (4 == r.data[0]);
+        bMoonRise |= (VSCP_TYPE_INFORMATION_MOONRISE == r.ev.vscp_type) && (std::fabs(r.time - mrise) <= 1) && (4 == r.data[0]);
         bMoonSet |= (81 == r.ev.vscp_type);
-        bFull |= (VSCP_TYPE_INFORMATION_UPDATED == r.ev.vscp_type) && (4 == r.ev.sizeData) && (2 == r.data[3]) &&
+        bFull |= (VSCP_TYPE_INFORMATION_FULL_MOON == r.ev.vscp_type) && (3 == r.ev.sizeData) &&
                  (std::fabs(r.time - utc(2026, 1, 3, 10, 3)) < 1800);
       }
       check(bRise && bSet, "Offsets: sunrise 15 minutes late, sunset 30 minutes early");
-      check(bMoonRise, "Moonrise (CLASS1.INFORMATION Rising) at its time");
+      check(bMoonRise, "Moonrise (CLASS1.INFORMATION 89) at its time");
       check(bMoonSet, "Moonset with its own event type (event-types)");
-      check(bFull, "Full moon (Updated, byte 3 = 2) near 10:03 UTC");
+      check(bFull, "Full moon (CLASS1.INFORMATION 93) near 10:03 UTC");
       pClose(h);
     }
   }
@@ -803,6 +804,11 @@ main(int argc, char *argv[])
       check(bWin, "Periodic in a window 10:00-10:01 on multiples of 10 s: six events (" + std::to_string(win.size()) + ")");
       a = hlo(h, "{\"op\":\"get-variables\"}");
       check(has(a, "\"level\":99") && has(a, "\"temp\":21.5"), "HLO get-variables");
+      // Normalized coding, exponent 0x21: shift 33 places (it needs bits 0-6)
+      sendTo(h, 10, 6, { 0x88, 0x21, 0x02 });
+      readFor(h, 300);
+      a = hlo(h, "{\"op\":\"get-variables\"}");
+      check(has(a, "\"temp\":2e+33"), "A normalized measurement with a seven-bit exponent (2 * 10^33): " + a);
       pClose(h);
     }
   }
