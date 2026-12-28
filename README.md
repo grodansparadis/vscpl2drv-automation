@@ -11,6 +11,8 @@
 
 <img src="./logo.png" width="100">
 
+**Documentation:** <https://grodansparadis.github.io/vscpl2drv-automation/>
+
   * **Available for**: Linux (also the Raspberry Pi, 32-bit and 64-bit), Windows and macOS
   * **Driver**: libvscpl2drv-automation.so (Linux), vscpl2drv-automation.dll (Windows), libvscpl2drv-automation.dylib (macOS)
 
