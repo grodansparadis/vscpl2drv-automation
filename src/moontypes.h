@@ -4,7 +4,7 @@
 //
 // The MIT License (MIT)
 //
-// Copyright (C) 2000-2026 Ake Hedman, the VSCP project <info@vscp.org>
+// Copyright (C) 2000-2027 Ake Hedman, the VSCP project <info@vscp.org>
 //
 
 #ifndef VSCPL2DRV_AUTOMATION_MOONTYPES_H
